@@ -276,9 +276,8 @@ input[type="range"]::-webkit-slider-thumb {
     box-shadow: 0 1px 4px rgba(0,0,0,0.4);
 }
 
-.modal-screen { 
-    display: none !important; 
-}
+.modal-screen { display: none; }
+.modal-screen.active-screen { display: block; }
 
 .modal-screen.active-screen { 
     display: block !important; 
@@ -487,10 +486,7 @@ input[type="range"]::-webkit-slider-thumb {
     color: #fff !important; 
 }
 /* ТВОЁ ТРЕБОВАНИЕ: Карандаш плавно поворачивается по твоей кастомной схеме на 65 градусов */
-.hover-edit-btn:hover span { 
-    transform: rotate(17deg) scale(1.12) !important; 
-}
-
+.hover-edit-btn:hover span { transform: rotate(65deg) scale(1.12) !important; }
 /* Ховер мусорки: подложка краснеет */
 .hover-delete-trigger-btn:hover { 
     background-color: #f23f43 !important; 
@@ -620,7 +616,5 @@ input[type="range"]::-webkit-slider-thumb {
     object-fit: cover !important;
     transform-origin: center center !important;
 }
-#modalBigAvatarContainer:hover {
-    transform: scale(1.03) !important;
-    box-shadow: 0 0 12px rgba(88,101,242,0.5) !important;
-}
+#modalBigAvatarContainer:hover { transform: scale(1.05); 
+ }
