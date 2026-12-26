@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 512 512' width='100' height='100'><rect width='512' height='512' rx='110' fill='%235865f2'/><path d='M382.9 191c-14.7-22-38.3-33-66-33-5.2 0-10.7.4-16.3 1.3-10.4-15-26.6-23.3-44.6-23.3s-34.2 8.3-44.6 23.3c-5.6-.9-11.1-1.3-16.3-1.3-27.7 0-51.3 11-66 33-14.4 21.6-18.7 51-12.7 87.5 7.4 45.4 34.2 78.4 75.3 93 11 3.9 22.8 5.8 35 5.8 13.5 0 26.2-2.3 36.8-6.7a147 147 0 0 0 12.5 15.6c11.6 12 26 18.5 40.5 18.5 14.5 0 28.9-6.5 40.5-18.5a147 147 0 0 0 12.5-15.6c10.6 4.4 23.3 6.7 36.8 6.7 12.2 0 24-1.9 35-5.8 41.1-14.6 67.9-47.6 75.3-93 6-36.5 1.7-65.9-12.7-87.5zm-177.3 94c-13.8 0-25-11.2-25-25s11.2-25 25-25 25 11.2 25 25-11.2 25-25 25zm94.8 43.5c-15.6 14-34.4 14-44.8 14s-29.2 0-44.8-14c-4.4-4-4.8-10.8-.8-15.2 4-4.4 10.8-4.8 15.2-.8 9.2 8.2 20.4 10 30.4 10s21.2-1.8 30.4-10c4.4-4 11.2-3.6 15.2.8 4 4.4 3.6 11.2-.8 15.2zm53.1-43.5c-13.8 0-25-11.2-25-25s11.2-25 25-25 25 11.2 25 25-11.2 25-25 25z' fill='%23ffffff'/></svg>">
-    <meta charset="UTF-8">
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='100' height='100'>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web Discord Clone</title>
     <!-- ПОДКЛЮЧАЕМ СТИЛИ ИЗ ОТДЕЛЬНОГО ЧИСТОГО ФАЙЛА style.css -->
@@ -13,10 +12,8 @@
 
     <!-- ТВОЁ ТРЕБОВАНИЕ: БЕЛОСНЕЖНЫЙ ЛОАДЕР WINDOWS 11 С ТЕМНЫМ БЛЮРОМ -->
     <div id="sitePreloader"><div></div></div>
-    <!-- ТВОЁ ТРЕБОВАНИЕ: БРОНЕБОЙНЫЙ ПРИЁМ ЗВУКА, КОТОРЫЙ НИКТО НЕ СОТРЁТ -->
-    <audio id="remoteAudio" autoplay style="display: none;"></audio>
-    <video id="remoteVideo" autoplay playsinline style="display: none;"></video>
 
+    
     <div style="display: flex; width: 100vw; height: 100vh; overflow: hidden; background-color: #313338;">
         <div class="guilds-sidebar" id="guildsSidebar">
             <div class="guild-icon active" id="dmServerBtn" data-type="dm">DM</div>
@@ -63,9 +60,8 @@
             
             <!-- ТВОЁ ТРЕБОВАНИЕ: ДИНАМИЧЕСКАЯ СЕТКА ОКОН ВОЙСА (БОЛЬШЕ НИЧЕГО НЕ УЕЗЖАЕТ!) -->
             <div id="videoCallZone" style="display: none; position: absolute; top: 48px; left: 0; width: 100%; height: calc(100vh - 48px); background-color: #111214; z-index: 99; flex-direction: column; box-sizing: border-box; padding: 20px;">
-                <div id="voiceGridContainer" style="flex: 1; width: 100%; display: grid; gap: 16px; justify-content: center; align-content: center; grid-template-columns: 1fr; max-height: 75vh;">
-                    <audio id="remoteAudio" autoplay style="display: none;"></audio><video id="remoteVideo" autoplay playsinline style="display: none;"></video>
-                </div>
+               <div id="voiceGridContainer" style="flex: 1; width: 100%; display: grid; gap: 16px; justify-content: center; align-content: center; grid-template-columns: 1fr; max-height: 75vh;">
+            </div>
                 <div style="display: flex; gap: 16px; margin: 16px auto 0 auto; padding: 12px 24px; background-color: #1e1f22; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); z-index: 100; width: fit-content;">
                     <button id="startScreenBtn" class="notification-bell" style="border: 1px solid #4e5058 !important; border-radius: 4px !important; padding: 8px 16px !important; height: auto !important; width: auto !important; display: flex; align-items: center; gap: 8px; background-color: #313338 !important;"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7l-2 3v1h8v-1l-2-3h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"></path></svg><span style="font-size: 13px; font-weight: 500; color: #dbdee1;">Экран</span></button>
                     <button id="endCallBtn" class="notification-bell" style="background-color: #f23f43 !important; border-radius: 4px !important; padding: 8px 16px !important; height: auto !important; width: auto !important; color: #fff !important; display: flex; align-items: center; gap: 8px;"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.58.9c-1 .47-1.92 1.13-2.73 1.93-.2.2-.53.25-.78.1L.47 14.1c-.28-.16-.47-.44-.47-.77 0-.42.17-.82.46-1.12 3.08-3.05 7.15-4.71 11.54-4.71s8.46 1.66 11.54 4.71c.29.3.46.7.46 1.12 0 .33-.19.61-.47.77l-2.85 1.67c-.25.15-.57.1-.78-.1-.8-.8-1.73-1.45-2.73-1.92-.35-.17-.58-.52-.58-.91v-3.1C15.15 9.25 13.6 9 12 9z"></path></svg><span style="font-size: 13px; font-weight: 500;">Выйти</span></button>
@@ -102,6 +98,7 @@
     </div>
 
     <!-- УЛЬТPАТЕГ СБPОСА КЭША -->
-    <script src="script.js?v=1105"></script>
-</body>
+    <script src="script.js?v=4105"></script>
+    </head>
+<body>
 </html>
