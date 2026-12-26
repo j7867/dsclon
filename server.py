@@ -17,9 +17,9 @@ app.add_middleware(
 )
 
 # --- ЛОКАЛЬНАЯ БАЗА ДАННЫХ (В ОПЕРАТИВНОЙ ПАМЯТИ) ---
-CREATOR_NICKNAME = "dj1ka"
+CREATOR_NICKNAME = "zeonly"
 users_db = {
-    "dj1ka": {"password": "123", "status": "approved"} # Твой аккаунт одобрен по умолчанию
+    "ze0nly": {"password": "123", "status": "approved"} # Твой аккаунт одобрен по умолчанию
 }
 messages_db = [] # Хранилище сообщений чата
 active_calls = {} # Хранилище WebRTC комнат звонков
@@ -31,11 +31,12 @@ class ConnectionManager:
 
     async def connect(self, websocket: WebSocket):
         await websocket.accept()
-        self.active_connections.append(websocket)
+          self.active_connections.append(websocket)
 
-    def disconnect(self, websocket: WebSocket):
-        self.active_connections.remove(websocket)
-
+   def disconnect(self, websocket: WebSocket):
+       if websocket in self.active_connections:
+           self.active_connections.remove(websocket)
+           
     async def broadcast(self, message: dict):
         for connection in self.active_connections:
             try:
@@ -85,30 +86,14 @@ async def websocket_endpoint(websocket: WebSocket):
         while True:
             data = await websocket.receive_json()
             
-            # 1. Обработка отправки нового сообщения
-            if data["type"] == "message":
-                new_msg = {"author": data["author"], "text": data["text"]}
-                messages_db.append(new_msg)
-                # Вещаем сообщение абсолютно всем онлайн-пользователям мгновенно
-                await manager.broadcast({"type": "message", **new_msg})
-                
-            # 2. Обработка админки (Одобрение / Бан через колокольчик)
-            elif data["type"] == "admin_action":
-                target = data["target_user"]
-                action = data["action"] # "approve" или "ban"
-                if target in users_db:
-                    if action == "approve":
-                        users_db[target]["status"] = "approved"
-                    elif action == "ban":
-                        del users_db[target]
-                # Рассылаем админское обновление списка заявок
-                pending_list = [u for u, d in users_db.items() if d["status"] == "pending"]
-                await manager.broadcast({"type": "pending_list_update", "users": pending_list})
-
-            # 3. WebRTC Сигнальный сервер для звонков (Пересылка Offer/Answer в памяти)
-            elif data["type"] in ["webrtc_offer", "webrtc_answer", "webrtc_candidate"]:
-                # Python перекидывает медиа-сигналы между браузерами за наносекунды
-                await manager.broadcast(data)
+          msg_type = data.get("type")
+if msg_type == "message":
+    new_msg = {"author": data["author"], "text": data["text"]}
+    ...
+elif msg_type == "admin_action":
+    ...
+elif msg_type in ["webrtc_offer", "webrtc_answer", "webrtc_candidate"]:
+    ...
 
     except WebSocketDisconnect:
         manager.disconnect(websocket)
